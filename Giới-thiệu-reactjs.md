@@ -32,3 +32,14 @@ Ví dụ:
   </body>
 </html>
 ```
+
+### Cách thiết lập môi trường  React
+- Tạo React app bằng npm và nodejs
+- Trước hết cài đặt create-react-app bằng npm:
+```
+npm install -g create-react-app
+```
+- Sau đó tạo React app có tên là myfirstreact, ví dụ:
+```
+npx create-react-app  myfirstreact
+```
