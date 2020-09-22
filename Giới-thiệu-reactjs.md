@@ -43,3 +43,7 @@ npm install -g create-react-app
 ```
 npx create-react-app  myfirstreact
 ```
+- Sau đó cd tới myfirstreact rồi gõ:
+```
+npm start
+```
