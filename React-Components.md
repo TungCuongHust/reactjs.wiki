@@ -45,4 +45,30 @@ ReactDOM.render(<Car />, document.getElementById('root'));
 - Nếu có một constructor() function trong component, hàm này sẽ được gọi khi component được khởi tạo.
 - constructor function là nơi khởi tạo các thuộc tính của các component.
 - Trong React, các thuộc tính nên được giữ trong một object được gọi là state.
-- Constructor function cũng là nơi
+- Constructor function cũng là nơi để gọi tới component cha bằng khai báo super(), nó thực thi constructor function của component cha và component  kế thừa component cha đó sẽ có quyền truy cập tới tất cả các function của component cha (React.Component)
+Ví dụ:
+- Tạo một constructor function trong Car component, và thêm một thuộc tính color:
+```
+class Car extends React.Component{
+    constructor(){
+       super();
+       this.state = {color: "red"};
+    }
+    render(){
+        return <h2> I am a Car!</h2>
+    }
+}
+```
+- Sử dụng thuộc tính color trong render() function:
+Ví dụ:
+```
+class Car extends React.Component{
+   constructor(){
+       super();
+       this.state = {color: "red"};
+   }
+   render(){
+       return <h2> I am a {this.state.color} Car!<h2>;
+   }
+}
+```
