@@ -68,7 +68,70 @@ class Car extends React.Component{
        this.state = {color: "red"};
    }
    render(){
-       return <h2> I am a {this.state.color} Car!<h2>;
+       return <h2> I am a {this.state.color} Car!</h2>;
    }
 }
+```
+### Props
+- Một cách xử khác các thuộc tính của component là sử dụng **props**.
+- Props giống như các đối số của function, và ta gửi chúng vào trong component dưới dạng các attributes.
+- Ta sẽ đề cập nhiều hơn về props trong phần sau.
+Ví dụ:
+- Sử dụng một attribute để đưa một color tới Car component, và sử dụng nó trong render() function:
+```
+class Car extends React.Component{
+      render(){
+          return <h2> I am a {this.props.color} Car!</h2>;
+       }
+}
+ReactDOM.render(<Car color="red"/>, document.getElementById('root'));
+```
+### Components trong Components
+- Ta có thể tham chiếu tới các components bên trong các components khác:
+Ví dụ:
+- Sử dụng Car component bên trong Garage componentt:
+```
+Class Car extends React.Component{
+   render(){
+         return <h2> I am a Car!</h2>;
+   }
+}
+
+class Garage extends React.Component {
+   render(){
+       return(
+             <div>
+             <h1> Who lives in my Garage?</h1>
+             <Car/>
+              </div>
+       );
+   }
+}
+ReactDOM.render(<Garage/>, document.getElementById('root));
+```
+### Components trong Files
+- React có hỗ trợ giúp tái sử dụng code, và hợp lý hơn nếu chèn một số components vào các files riêng biệt.
+- Để làm điều đó, tạo một file mới với đuôi là **.js** và để code vào trong đó.
+- Chú ý rằng file phải bắt đầu bằng cách import React( như trước đó) và nó phải kết thúc bằng khai báo ** export default Car;**
+Ví dụ
+- Đây là file mới, ta đặt tên là "App.js":
+```
+import React from 'react';
+import ReactDOM from 'react-dom';
+class Car extends React.Component {
+    render(){
+         return <h2> Hi, I am a Car!</h2>;
+    }
+}
+export default Car;
+```
+- Để có thể sử dụng Car component, ta phải import file vào trong application.
+Ví dụ:
+- Bây giờ ta import file "App.js" vào application, và ta có thể sử dụng Car component như thể nó được tạo ở đây.
+```
+import React from 'react';
+import ReactDOM from 'react-dom';
+import Car from './App.js';
+```
+ReactDOM.render(<Car/>, document.getElementById('root'));
 ```
