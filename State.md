@@ -81,4 +81,4 @@ class Car extends React.Component {
   }
 }
 ```
-- Lưu ý: Luôn sử dụng **setState()** method để thay đổi state object, nó sẽ đảm bảo component biết state đã được thay đổi và gọi render() method (và tất cả các lifecycle method khác)
+- **Lưu ý**: Luôn sử dụng **setState()** method để thay đổi state object, nó sẽ đảm bảo component biết state đã được thay đổi và gọi render() method (và tất cả các lifecycle method khác)
