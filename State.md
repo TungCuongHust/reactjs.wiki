@@ -50,27 +50,35 @@ class Car extends React.Component {
 Ví dụ:
 - Tham chiếu tới **state** object trong **render()** method:
 ```
-class Car extends React.Component{
-     constructor(props){
-          super(props);
-           this.state = {
-                brand: "Ford",
-                model: "Mustang",
-                color: "red",
-                year: 1964
-            };
-     }
-     render(){
-       return(
-         <div>
-         <h1> My {this.state.brand}</h1>
-         <p> 
-            It is a {this.state.color}
-            {this.state.model}
-            from {this.state.year}
-         </p>
-         </div>
-         );
-     }
+class Car extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      brand: "Ford",
+      model: "Mustang",
+      color: "red",
+      year: 1964
+    };
+  }
+  changeColor = () => {
+    this.setState({color: "blue"});
+  }
+  render() {
+    return (
+      <div>
+        <h1>My {this.state.brand}</h1>
+        <p>
+          It is a {this.state.color}
+          {this.state.model}
+          from {this.state.year}.
+        </p>
+        <button
+          type="button"
+          onClick={this.changeColor}
+        >Change color</button>
+      </div>
+    );
+  }
 }
 ```
+- Lưu ý: Luôn sử dụng **setState()** method để thay đổi state object, nó sẽ đảm bảo component biết state đã được thay đổi và gọi render() method (và tất cả các lifecycle method khác)
