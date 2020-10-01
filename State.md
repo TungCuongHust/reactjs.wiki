@@ -1,0 +1,1 @@
+- React component có một
