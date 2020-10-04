@@ -4,3 +4,16 @@
   - **Mounting**
   - **Updating**
   - **Unmounting**
+### Mounting
+- Mounting có nghĩa là đưa các thành phần vào trong DOM.
+- React có 4 phương thức tích hợp được gọi theo thứ tự này khi mounting một component:
+ 1. **constructor()**
+ 2. **getDerivedStateFromProps()**
+ 3. **render()**
+ 4. **componentDidMount()**
+
+Phương thức **render()** là bắt buộc và luôn luôn được gọi, các phương thức khác là tùy chọn và sẽ được gọi nếu như ta định nghĩa chúng.
+
+### constructor
+- Phương thức **constructor()** được gọi trước bất kì thứ gì, và được gọi khi component khởi tạo, và phương thức constructor() là nơi để thiết lập giá trị khởi tạo cho state và các giá trị khởi tạo khác.
+- Phương thức **constructor()** được gọi với **props** như là đối số đầu vào (arguments), ta phải luôn bắt đầu bằng việc gọi **super(props)** trước tiên.
