@@ -4,7 +4,7 @@
   - **Mounting**
   - **Updating**
   - **Unmounting**
-### Mounting
+## Mounting
 - Mounting có nghĩa là đưa các thành phần vào trong DOM.
 - React có 4 phương thức tích hợp được gọi theo thứ tự này khi mounting một component:
  1. **constructor()**
@@ -56,6 +56,60 @@ class Header extends React.Component{
           return(
               <h1> My Favorite Color is {this.state.favoritecolor}</h1>
           );
-
+      }
 }
+ReactDOM.render(<Header favcol="yellow"/>, document.getElementById('root'));
 ```
+### render
+- **render()** method là bắt buộc, và là method xuất HTML ra DOM.
+
+Ví dụ:
+- Một component đơn giản với một phương thức render() đơn giản:
+```
+class Header extends React.Component{
+    render(){
+        return(
+           <h1> This is the content of the Header component</h1>
+        );
+    }
+}
+ReactDOM.render(<Header/>, document.getElementById('root'));
+```
+### componentDidMount
+- **componentDidMount()** method được gọi sau khi component được render.
+- Phương thức này là nơi đặt các câu lệnh để thay đổi component ở tronng DOM.
+
+Ví dụ:
+- Đầu tiên favoritecolor là red, nhưng sau đó 1 giây, thì nó là yellow:
+```
+class Header extends React.Component{
+    constructor(props){
+       super(props);
+       this.state = {favoritecolor: "red"};
+    }
+    componentDidMount(){
+         setTimeout(() => {
+              this.setState({favoritecolor: "yellow"})
+         } 
+    }
+    render(){
+       return(
+           <h1>My favorite color is {this.state.favoritecolor}</h1>
+       );
+    }
+}
+ReactDOM.render(<Header/>, document.getElementById('root'));
+```
+### Updating
+- Phase tiếp theo trong lifecycle là khi một component được update.
+- Một component được cập nhật bất cứ khi nào có sự thay đổi trong **state** và **props** của component
+- React có 5 phương thức tích hợp, và được gọi theo thứ tự này khi một component được update.
+ 1. getDerivedStateFromProps()
+ 2. shouldComponentUpdate()
+ 3. render()
+ 4. getSnapshotBeforeUpdate()
+ 5. componentDidUpdate()
+- render() method là bắt buộc và luôn luôn được gọi, những phương thức khác là tùy chọn và sẽ được gọi nếu ta định nghĩa chúng.
+### getDerivedStateFromProps
+- Khi update, phương thức getDerivedStateFromProps được gọi. Đây là method đầu tiên được gọi khi một component được update.
+- Phương thức này dùng để thiết lập state object dựa trên việc khởi tạo props.
