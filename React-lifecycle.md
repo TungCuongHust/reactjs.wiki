@@ -42,4 +42,20 @@ ReactDOM.render(<Header />, document.getElementById('root'));
 - Ví dụ dưới đây bắt đầu với favoritecolor là "red", nhưng **getDerivedStateFromProps()** method cập nhật favoritecolor dựa trên **favcol** attribute:
 
 Ví dụ:
-- **getDerivedStateFromProps** method được gọi
+- **getDerivedStateFromProps** method được gọi ngay trước phương thức **render**:
+```
+class Header extends React.Component{
+     constructor(props){
+          super(props);
+          this.state = {favoriecolor: "red"};
+     }
+     static getDerivedStateFromProps(props,state){
+          return {favoritecolor: props.favcol};
+     }
+     render(){
+          return(
+              <h1> My Favorite Color is {this.state.favoritecolor}</h1>
+          );
+
+}
+```
