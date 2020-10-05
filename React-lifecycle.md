@@ -111,5 +111,120 @@ ReactDOM.render(<Header/>, document.getElementById('root'));
  5. componentDidUpdate()
 - render() method là bắt buộc và luôn luôn được gọi, những phương thức khác là tùy chọn và sẽ được gọi nếu ta định nghĩa chúng.
 ### getDerivedStateFromProps
-- Khi update, phương thức getDerivedStateFromProps được gọi. Đây là method đầu tiên được gọi khi một component được update.
-- Phương thức này dùng để thiết lập state object dựa trên việc khởi tạo props.
+- Khi update, phương thức **getDerivedStateFromProps** được gọi. Đây là method đầu tiên được gọi khi một component được update.
+- Phương thức này dùng để thiết lập **state **object dựa trên việc khởi tạo props.
+- Ví dụ dưới đây có một nút thay đổi favorite color thành blue, nhưng vì phương thức getDerivedStateFromProps() đã được gọi, và nó cập nhật  state với color từ favcol attribute, favorite color vẫn được render là yellow:
+
+Ví dụ:
+- Nếu component được update, phương thức **getDerivedStateFromProps()** được gọi:
+```
+class Header extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {favoritecolor: "red"};
+  }
+  static getDerivedStateFromProps(props, state) {
+    return {favoritecolor: props.favcol };
+  }
+  changeColor = () => {
+    this.setState({favoritecolor: "blue"});
+  }
+  render() {
+    return (
+      <div>
+      <h1>My Favorite Color is {this.state.favoritecolor}</h1>
+      <button type="button" onClick={this.changeColor}>Change color</button>
+      </div>
+    );
+  }
+}
+
+ReactDOM.render(<Header favcol="yellow"/>, document.getElementById('root'));
+```
+### shouldComponentUpdate
+- Trong phương thức **shouldComponentUpdate()**, ta có thể trả về một giá trị Boolean cụ thể để xác định rằng liệu React có nên tiếp tục render hay không.
+- Mặc định giá trị là **true**
+- Ví dụ dưới đây cho thấy điều gì xảy ra khi **shouldComponentUpdate()** method trả về **false**:
+
+Ví dụ:
+- Dừng component rendering ở bất kỳ cập nhật nào:
+```
+class Header extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {favoritecolor: "red"};
+  }
+  shouldComponentUpdate() {
+    return false;
+  }
+  changeColor = () => {
+    this.setState({favoritecolor: "blue"});
+  }
+  render() {
+    return (
+      <div>
+      <h1>My Favorite Color is {this.state.favoritecolor}</h1>
+      <button type="button" onClick={this.changeColor}>Change color</button>
+      </div>
+    );
+  }
+}
+
+ReactDOM.render(<Header />, document.getElementById('root'));
+```
+
+Ví dụ:
+- Tương tự như ví dụ ở trên, nhưng lần này phương thức **shouldComponentUpdate()** trả về **true**:
+```
+class Header extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {favoritecolor: "red"};
+  }
+  shouldComponentUpdate() {
+    return true;
+  }
+  changeColor = () => {
+    this.setState({favoritecolor: "blue"});
+  }
+  render() {
+    return (
+      <div>
+      <h1>My Favorite Color is {this.state.favoritecolor}</h1>
+      <button type="button" onClick={this.changeColor}>Change color</button>
+      </div>
+    );
+  }
+}
+
+ReactDOM.render(<Header />, document.getElementById('root'));
+```
+### render
+- Phương thức **render()** được gọi khi một component được update, nó phải được render lại HTML thành DOM khi có thay đổi mới.
+- Ví dụ dưới đây có một nút để thay đổi favorite color thành blue:
+
+Ví dụ:
+- click vào nút để tạo ra thay đổi trong state của component:
+```
+class Header extends React.Component{
+   constructor(props){
+      super(props);
+      this.state = {favoritecolor: "red"};
+   }
+    changeColor = () => {
+        this.setState({favoritecolor: "blue"});
+    }
+    render() {
+        return(
+           <div>
+           <h1>My Favorite Color is {this.state.favoritecolor}</h1>
+           <button type="button" onClick={this.changeColor}>Change color</button>
+           </div>
+        );
+    }
+}
+ReactDOM.render(<Header/>, document.getElementById('root'));
+```
+### getSnapshotBeforeUpdate
+- Trong getSnapshotBeforeUpdate() method, ta có thể truy cập tới props và state trước khi update, nghĩa là ngay cả sau khi update, ta có thể kiểm tra các giá trị trước khi update.
+- Nếu có getSnapshotBeforeUpdate() method , ta cũng nên bao gồm cả phương thức componentDidUpdate(), nếu không thì sẽ gặp lỗi.
